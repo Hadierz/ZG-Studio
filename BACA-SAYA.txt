@@ -1,0 +1,44 @@
+ZONA GREEN STUDIO — versi PWA mandiri
+=====================================
+
+Isi folder:
+  index.html     aplikasi lengkap (editor, contoh sample.svg sudah tertanam)
+  manifest.json  nama, ikon, dan warna aplikasi saat dipasang
+  sw.js          service worker: membuat aplikasi bisa dipasang dan jalan offline
+  icons/         ikon Zona Green (biasa, maskable untuk Android, Apple)
+
+PENTING: PWA harus dibuka lewat HTTPS dari hosting. Membuka index.html
+langsung dari folder (file://) tidak akan memunculkan fitur pasang/offline.
+
+Cara online gratis (pilih salah satu):
+
+1) Netlify Drop (paling mudah)
+   - Buka https://app.netlify.com/drop
+   - Seret folder "zona-green-studio" ke halaman itu
+   - Dapat alamat https://....netlify.app
+
+2) GitHub Pages
+   - Buat repository baru, unggah semua isi folder ini (index.html di paling atas)
+   - Settings > Pages > Source: branch "main", folder "/ (root)" > Save
+   - Alamat: https://<username>.github.io/<nama-repo>/
+
+3) Cloudflare Pages
+   - dash.cloudflare.com > Workers & Pages > Create > Pages > Upload assets
+   - Unggah folder ini
+
+Cara memasang:
+  - Android (Chrome): buka alamatnya > menu ⋮ > "Instal aplikasi"
+    (atau tombol "Pasang aplikasi" di bagian atas aplikasi)
+  - iPhone/iPad (Safari): tombol Bagikan > "Tambahkan ke Layar Utama"
+  - Laptop (Chrome/Edge): ikon pasang di kolom alamat, atau tombol "Pasang aplikasi"
+
+Setelah dibuka sekali saat online, aplikasi tetap jalan tanpa internet.
+
+Memindahkan desain dari versi sebelumnya (di Claude):
+  Pustaka > "Unduh cadangan (.json)" di versi lama, lalu
+  Pustaka > "Pulihkan dari file" di versi PWA ini.
+  Pustaka tersimpan per perangkat dan per alamat web.
+
+Memperbarui aplikasi nanti:
+  Ganti index.html, lalu ubah VERSION di sw.js (mis. 'zgs-v2'),
+  dan unggah ulang. Pengguna mendapat versi baru saat membuka aplikasi online.
